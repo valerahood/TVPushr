@@ -5,9 +5,7 @@ if not exist bin mkdir bin
 if errorlevel 1 exit /b 1
 copy /Y packaging\portable.flag bin\ >nul || exit /b 1
 copy /Y packaging\Setup-ADB.cmd bin\ >nul || exit /b 1
-if not exist bin\docs mkdir bin\docs
 if not exist bin\assets mkdir bin\assets
-copy /Y docs\README.ru.md bin\docs\ >nul || exit /b 1
 copy /Y assets\logo.png bin\assets\ >nul || exit /b 1
 copy /Y README.md bin\ >nul
 exit /b %errorlevel%
