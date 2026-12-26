@@ -1,0 +1,20 @@
+<Viewbox xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"><Canvas Width="434" Height="532">
+<Path Stroke="{DynamicResource outline}" StrokeThickness="32" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M100 459 L70 505 M334 459 L364 505"/>
+<Rectangle Canvas.Left="15" Canvas.Top="235" Width="404" Height="230" RadiusX="52" RadiusY="52" Fill="#0A0D16" Stroke="{DynamicResource outline}" StrokeThickness="30"/>
+<Path Fill="#FF850A" Data="M218 63 Q150 22 137 48 C57 -39 31 5 54 113 Q13 138 0 143 L28 162 1 175 Q32 200 89 199 L148 240 218 237Z"/>
+<Path Fill="#0A0D16" Data="M64 94 Q59 57 72 25 Q99 35 122 56Z"/>
+<Path Fill="White" Data="M51 163 Q99 59 153 85 Q194 101 190 172Z"/>
+<Path Fill="#0A0D16" Data="M50 168 C102 86 180 89 189 147 L183 187 Q93 240 50 168Z"/>
+<Path Stroke="White" StrokeThickness="12" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M110 150 C117 131 141 131 149 150"/><Canvas RenderTransform="-1,0,0,1,434,0"><Path Fill="#FF850A" Data="M218 63 Q150 22 137 48 C57 -39 31 5 54 113 Q13 138 0 143 L28 162 1 175 Q32 200 89 199 L148 240 218 237Z"/>
+<Path Fill="#0A0D16" Data="M64 94 Q59 57 72 25 Q99 35 122 56Z"/>
+<Path Fill="White" Data="M51 163 Q99 59 153 85 Q194 101 190 172Z"/>
+<Path Fill="#0A0D16" Data="M50 168 C102 86 180 89 189 147 L183 187 Q93 240 50 168Z"/>
+<Path Stroke="White" StrokeThickness="12" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M110 150 C117 131 141 131 149 150"/></Canvas>
+<Path Fill="White" Data="M150 233 C156 130 278 130 284 233Z"/>
+<Ellipse Canvas.Left="196" Canvas.Top="166" Width="42" Height="27" Fill="#0A0D16"/>
+<Path Stroke="#0A0D16" StrokeThickness="9" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M217 186 L217 198 Q202 224 184 203 M217 198 Q232 224 250 203"/>
+<Path Fill="#FF850A" Stroke="#0A0D16" StrokeThickness="8" Data="M79 259 C2 247 22 175 86 187 C140 198 139 270 79 259Z"/>
+<Path Stroke="#0A0D16" StrokeThickness="7" StrokeStartLineCap="Round" Data="M58 226 Q66 241 62 258 M88 220 Q98 240 94 260"/><Canvas RenderTransform="-1,0,0,1,434,0"><Path Fill="#FF850A" Stroke="#0A0D16" StrokeThickness="8" Data="M79 259 C2 247 22 175 86 187 C140 198 139 270 79 259Z"/>
+<Path Stroke="#0A0D16" StrokeThickness="7" StrokeStartLineCap="Round" Data="M58 226 Q66 241 62 258 M88 220 Q98 240 94 260"/></Canvas>
+<Path Stroke="#FF850A" StrokeThickness="23" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M135 303 L190 344 135 385 M225 390 H294"/>
+</Canvas></Viewbox>

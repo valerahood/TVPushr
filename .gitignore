@@ -1,0 +1,11 @@
+*.exe
+*.dll
+platform-tools/
+*.zip
+*.pdb
+settings/
+.env*
+*.key
+adbkey*
+*.user
+.vs/
