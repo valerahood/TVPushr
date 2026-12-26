@@ -1,6 +1,6 @@
 Add-Type -AssemblyName PresentationFramework
 $sizes=16,20,24,32,40,48,64,96,128,256
-$logo=[Windows.Markup.XamlReader]::Parse([IO.File]::ReadAllText("$PSScriptRoot\Raccoon.xaml"))
+$logo=[Windows.Markup.XamlReader]::Parse([IO.File]::ReadAllText("$PSScriptRoot\..\assets\Raccoon.xaml"))
 $logo.Resources["outline"]=[Windows.Media.Brushes]::White
 $images=foreach($size in $sizes){
     $logo.Measure([Windows.Size]::new($size,$size))
@@ -15,7 +15,7 @@ $images=foreach($size in $sizes){
     ,$stream.ToArray()
     $stream.Dispose()
 }
-$writer=[IO.BinaryWriter]::new([IO.File]::Create("$PSScriptRoot\TVPushr.ico"))
+$writer=[IO.BinaryWriter]::new([IO.File]::Create("$PSScriptRoot\..\assets\TVPushr.ico"))
 try{
     $writer.Write([int16]0)
     $writer.Write([int16]1)

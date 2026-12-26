@@ -1,83 +1,40 @@
-﻿# TVPushr 0.5.1 beta
+<p align="center"><img src="assets/logo.png" width="104" alt="TVPushr raccoon"></p>
+<h1 align="center">TVPushr</h1>
+<p align="center">Manage files on Android TV and Google TV over Wi-Fi from Windows.</p>
+<p align="center"><a href="https://github.com/valerahood/TVPushr/releases/latest"><strong>Download for Windows</strong></a> · <a href="docs/README.ru.md">Инструкция на русском</a></p>
 
-A Windows file manager for Android TV and Google TV over Wi-Fi. Transfer files with SHA-256 verification, browse shared storage and manage apps. Windows 10/11 x64, .NET Framework 4.8.
+## Get started
 
-[Download the Windows release](https://github.com/valerahood/TVPushr/releases/latest)
+1. Download the Windows ZIP from **Releases** and extract it to a writable folder.
+2. Run `Setup-ADB.cmd` to install Platform-Tools from Google, or select an existing `adb.exe` under **ADB path**.
+3. Connect the PC and TV to the same trusted network. Open **Help** in TVPushr for instructions on enabling ADB.
+4. Choose **Find TV** or enter the TV address. Check the address before connecting and approve the prompt on the TV.
 
-1. Extract the portable ZIP to a writable folder.
-2. Run `Setup-ADB.cmd` once to download Platform-Tools from Google after reviewing the SDK terms. Alternatively, select an existing adb.exe in the app.
-3. Launch `TVPushr.exe` and open Help for connection instructions. English is the default.
+Requires Windows 10 or 11 x64 and .NET Framework 4.8. Switch between English and Russian before connecting. Disable debugging on the TV when finished.
 
-Двуязычный проводник для общего хранилища Android TV и Google TV. Windows 10/11 x64, .NET Framework 4.8. Требуется доступ к ADB по сети. Для Tizen и webOS приложение не предназначено.
+## What you can do
 
-## 0.5.1
+- Drag files into a TV folder, monitor speed and time remaining, cancel a batch or retry failed files.
+- Download files to your PC. TVPushr verifies SHA-256 before replacing a destination file. The TV needs `sha256sum`.
+- Browse shared storage, rename files, copy or move folders and check free space.
+- Install trusted APKs and launch, stop or uninstall third-party apps. Uninstalling removes the app's data for the current user.
 
+## Build and test
 
-При первом запуске выбран английский язык. Для переключения на русский нажмите RU до подключения. Сохранённые настройки языка имеют приоритет. Значок EXE и окна собран из Raccoon.xaml. После изменения логотипа запустите MakeIcon.ps1 в Windows PowerShell и пересоберите приложение.
+Run these commands from the repository root in PowerShell. The scripts use the .NET Framework compiler included with Windows.
 
-## Что изменилось в 0.5
+```powershell
+.\scripts\build.cmd
+.\scripts\test.cmd
+```
 
-Выберите несколько файлов или перетащите их на список. Приложение выполняет одну передачу за раз. Откройте «Передачи» для просмотра очереди и ошибок. После завершения можно повторить только неудачные файлы. При потере связи программа пытается подключиться к прежнему адресу и повторяет текущую передачу один раз с начала. Состояние очереди хранится до выхода из программы.
+Launch `bin\TVPushr.exe`. The smoke tests simulate ADB and exercise both interface languages. Testing on a physical TV is still pending.
 
-«Отменить» останавливает текущую передачу и оставшуюся очередь. Уже сохранённые файлы остаются на месте. Завершающее переименование не прерывается. После остановки нажмите «Обновить». Для push, pull и подсчёта SHA-256 нет часового ограничения. Если передача зависла, отмените её вручную. Отмена не распространяется на установку приложений и копирование внутри телевизора.
-
-Перед отправкой проверяется место для полной временной копии. При скачивании проверяется место на локальном диске Windows (кроме UNC). До замены файла приложение сверяет SHA-256 на ПК и ТВ. Нужна команда sha256sum на ТВ. Отсутствие команды или несовпадение контрольных сумм прерывает сохранение. Проверка занимает дополнительное время. Если ТВ не подтвердил запрос обновления медиатеки, в журнале появится предупреждение.
-
-Select multiple files for sequential upload. Cancel stops the current transfer and remaining queue. Completed files stay in place. Transfers shows errors and pending items. Failed files can be retried after the batch. A dropped connection triggers one reconnect and retry from the beginning. Uploads and downloads require sha256sum on the TV. Verification takes place before replacing the destination.
-
-## Интерфейс 0.5
-
-Главное окно работает на WPF. Window.xaml и Raccoon.xaml встраиваются в EXE при сборке. Часть диалогов использует Windows Forms. Управление с клавиатуры — Enter, F2, Delete, Ctrl+C, Ctrl+X, Ctrl+V.
-
-- Слева находятся модель ТВ, версия Android, быстрый переход в стандартные папки и свободное место. Полоса показывает занятую долю. Если на ТВ нет соответствующего каталога, откройте «Все файлы» и выберите нужный путь вручную.
-- Щёлкните правой кнопкой по объекту или нажмите «Ещё». Здесь доступны переименование, копирование, вырезание, вставка и установка APK.
-- «Передачи» показывает текущий прогресс и журнал отправки и скачивания за сеанс. История не сохраняется на диск. Очередь нельзя ставить на паузу.
-- The sidebar shows device information, common folders and storage. Right-click a file or choose More for file operations and APK installation. Transfers displays live progress and session history.
-
-## Возможности
-
-- EN/RU переключает язык до подключения. Кнопка темы показывает тему, на которую можно перейти.
-- «Найти ТВ» показывает IPv4-адреса ADB, опубликованные через mDNS. В списке могут быть и телефоны. Сверьте адрес с ТВ. Для устройств без объявления используйте ручной ввод.
-- При передаче файла между ПК и ТВ отображаются процент, средняя скорость и примерный остаток в минутах и секундах. Для коротких передач или при недоступном stat показания могут не успеть появиться.
-- Для копирования или переноса внутри ТВ выберите один объект, нажмите «Копировать» или «Вырезать», откройте другую папку и нажмите «Вставить». Совпадения имён блокируются. Прерванное копирование может оставить неполную папку. Нужна поддержка cp -R -P -n -T и mv -nT на ТВ.
-- «Установить APK» устанавливает или обновляет одиночный APK. «Приложения» показывает сторонние пакеты текущего пользователя, позволяет запросить запуск, остановить или удалить приложение с данными. Удаление необратимо. Доступность команд зависит от прошивки.
-
-## English quick start
-
-Windows x64, .NET Framework 4.8. Open Help for TV instructions. Find TV lists advertised ADB endpoints, including non-TV devices. Verify the address before connecting. Use a trusted network and disable debugging afterwards.
-
-Copy or cut one item, navigate to another TV directory and paste. Transfer estimates apply to PC ↔ TV files only. Install trusted standalone APKs only. Uninstall deletes app data for the current user. Run build.cmd and test.cmd to build and test using a simulated TV. Hardware validation is pending.
-
-## Первый запуск
-
-1. Распакуйте весь архив в папку с правом записи. Запустите `Setup-ADB.cmd` для загрузки ADB с сайта Google или распакуйте [Platform-Tools](https://developer.android.com/tools/releases/platform-tools) рядом с TVPushr.exe в папку platform-tools.
-2. Запустите TVPushr.exe. Клиент ADB выбирается автоматически. При необходимости укажите другую версию через ADB path.
-3. Подключите ПК и телевизор к одной доверенной сети. На ТВ откройте «Настройки → Система → Об устройстве» и нажмите на номер сборки 7 раз. Названия зависят от прошивки.
-4. В параметрах разработчика включите сетевую отладку. На части моделей достаточно отладки по USB, другие вообще не предоставляют сетевой доступ.
-5. Введите IP из настроек сети ТВ. Порт по умолчанию 5555. Для другого порта используйте IP:порт. Подтвердите доступ на экране ТВ для своего компьютера.
-6. Если требуется сопряжение по коду, откройте PowerShell в папке Platform-Tools. Выполните `.\adb.exe pair IP:порт_сопряжения`, введите код с ТВ и укажите в приложении IP и отдельный порт подключения.
-
-## Работа
-
-Двойной щелчок открывает папку или предлагает скачать файл. «На ТВ» и перетаскивание позволяют отправить несколько файлов. При совпадении имён программа спрашивает о замене. На ТВ должно хватать места для новой копии целиком. После отправки приложение запрашивает обновление медиатеки.
-
-Полоса показывает занятое место в общем хранилище. «Обновить» повторно запрашивает список и объём памяти. Удаление необратимо, доступно для одного файла или пустой папки. При обрыве связи возможен остаточный файл .tvpushr-… . Проверьте содержимое папки перед повтором.
-
-Приложение работает от /sdcard, пропускает символические ссылки и имена с управляющими символами или обратной косой чертой. Системные ограничения Android сохраняются. Используются команды Android shell, включая stat, df и mv -T. На некоторых прошивках возможны отличия. Во время передачи между ПК и ТВ можно отменить очередь или подтвердить остановку при закрытии окна.
-
-При наличии portable.flag адрес, путь к ADB и оформление сохраняются в settings рядом с программой. Без него используется %LOCALAPPDATA%\TVFiles. Не публикуйте папку settings. Используются ключи установленного ADB. «Отключить» завершает соединение ADB с этим адресом и может затронуть другие программы. После работы выключите отладку на ТВ. Не открывайте порт на роутере.
-
-## Сборка из исходников
-
-В Windows x64 запустите build.cmd для сборки TVPushr.exe и test.cmd для проверки с имитацией ADB (код 0 означает успех). Нужен компилятор .NET Framework 4.x. Внешних NuGet-зависимостей нет.
-
-Перед выпуском на реальном ТВ проверьте подключение, создание тестовой папки, отправку файла с пробелами и кириллицей, отказ от замены, скачивание и сравнение SHA-256 через Get-FileHash, удаление тестового файла и пустой папки. Проверьте повторное подключение. Сборка не подписана.
-
-## Структура исходников
-
-- Adb.cs запускает процессы ADB и обрабатывает отмену, аргументы и ответы.
-- TransferService.cs проверяет место, передаёт временную копию, сверяет SHA-256 и сохраняет файл.
-- TransferQueue.cs управляет последовательностью операций, повтором и результатами без зависимости от WPF.
-- Language.cs выбирает язык сообщений.
-- Explorer.cs содержит запуск, настройки и общий обработчик команд. Остальные части класса отвечают за интерфейс (Shell.cs), подключение (Connection.cs), навигацию и операции на ТВ (Browser.cs), приложения (Packages.cs) и отображение очереди (Transfers.cs).
-- Smoke.cs содержит проверки интерфейса и имитатор ADB. Для сборки новых модулей добавляйте файлы в build.cmd и test.cmd.
+| Directory | Contents |
+| --- | --- |
+| [src](src/) | Application startup, language settings, UI and services |
+| [assets](assets/) | Raccoon artwork and Windows icon |
+| [tests](tests/) | Smoke tests and simulated ADB |
+| [scripts](scripts/) | Build, test and icon generation scripts |
+| [packaging](packaging/) | Portable mode flag and ADB installer |
+| [docs](docs/) | Russian user guide and developer notes |

@@ -9,3 +9,4 @@ settings/
 adbkey*
 *.user
 .vs/
+bin/
