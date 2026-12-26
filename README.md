@@ -1,40 +1,71 @@
 <p align="center"><img src="assets/logo.png" width="104" alt="TVPushr raccoon"></p>
 <h1 align="center">TVPushr</h1>
-<p align="center">Manage files on Android TV and Google TV over Wi-Fi from Windows.</p>
-<p align="center"><a href="https://github.com/valerahood/TVPushr/releases/latest"><strong>Download for Windows</strong></a> · <a href="docs/README.ru.md">Инструкция на русском</a></p>
+<p align="center"><a href="https://github.com/valerahood/TVPushr/releases/latest"><strong>Download for Windows</strong></a> · <a href="#english">English</a> · <a href="#русский">Русский</a></p>
 
-## Get started
+## English
 
-1. Download the Windows ZIP from **Releases** and extract it to a writable folder.
-2. Run `Setup-ADB.cmd` to install Platform-Tools from Google, or select an existing `adb.exe` under **ADB path**.
-3. Connect the PC and TV to the same trusted network. Open **Help** in TVPushr for instructions on enabling ADB.
-4. Choose **Find TV** or enter the TV address. Check the address before connecting and approve the prompt on the TV.
+TVPushr is a Windows file manager for Android TV and Google TV. Send movies, music and photos to your TV over Wi-Fi, download files to your PC and manage installed apps.
 
-Requires Windows 10 or 11 x64 and .NET Framework 4.8. Switch between English and Russian before connecting. Disable debugging on the TV when finished.
+You need Windows 10 or 11 x64, .NET Framework 4.8 and a TV that supports network debugging via ADB. Tizen and webOS are not supported.
 
-## What you can do
+### Features
 
-- Drag files into a TV folder, monitor speed and time remaining, cancel a batch or retry failed files.
-- Download files to your PC. TVPushr verifies SHA-256 before replacing a destination file. The TV needs `sha256sum`.
-- Browse shared storage, rename files, copy or move folders and check free space.
-- Install trusted APKs and launch, stop or uninstall third-party apps. Uninstalling removes the app's data for the current user.
+- Browse shared storage, open common folders from the sidebar and check free space.
+- Create folders, rename, copy, move and delete files on the TV.
+- Queue uploads, track speed and time remaining, cancel transfers and retry failed files. TVPushr checks SHA-256 before replacing a file. The TV needs `sha256sum`.
+- Install standalone APKs, launch or stop third-party apps and uninstall them for the current user.
+- Choose a light or dark theme. The interface starts in English. Switch languages before connecting.
 
-## Build and test
+### First connection
 
-Run these commands from the repository root in PowerShell. The scripts use the .NET Framework compiler included with Windows.
+1. [Download the Windows ZIP](https://github.com/valerahood/TVPushr/releases/latest) and extract it to a writable folder.
+2. Run `Setup-ADB.cmd` to download Platform-Tools from Google. If you already have ADB, select `adb.exe` under **ADB path** in TVPushr.
+3. Connect the PC and TV to the same trusted network. On the TV, open **Settings → System → About** and press **Android TV build** seven times to enable developer options. Menu names vary by model.
+4. Enable network debugging in **Developer options**. Some TVs use the USB debugging switch for network access.
+5. If the TV requires a pairing code, open PowerShell in the `platform-tools` folder, run `.\adb.exe pair IP:PAIRING_PORT` using the address and pairing port shown on the TV, then enter the code.
+6. Launch `TVPushr.exe`. Select **Find TV** or enter the TV's IP address. The default port is 5555. For wireless debugging, use the separate connection port shown on the TV in the format `IP:PORT`. Click **Connect** and approve the request on the TV.
 
-```powershell
-.\scripts\build.cmd
-.\scripts\test.cmd
-```
+### Working with files
 
-Launch `bin\TVPushr.exe`. The smoke tests simulate ADB and exercise both interface languages. Testing on a physical TV is still pending.
+Double-click a folder to open it or a file to download it. To upload several files, open the destination folder and drag them into the file list. TVPushr asks before replacing an existing file. The TV needs enough free space for a full temporary copy.
 
-| Directory | Contents |
-| --- | --- |
-| [src](src/) | Application startup, language settings, UI and services |
-| [assets](assets/) | Raccoon artwork and Windows icon |
-| [tests](tests/) | Smoke tests and simulated ADB |
-| [scripts](scripts/) | Build, test and icon generation scripts |
-| [packaging](packaging/) | Portable mode flag and ADB installer |
-| [docs](docs/) | Russian user guide and developer notes |
+Open **Transfers** to check progress and errors. **Cancel** stops the current transfer and the remaining queue. Completed files stay in place. Retries start from the beginning of the file.
+
+Right-click an item or select **More** for file actions and APK installation. Only install APKs you trust. Deletion is permanent. Uninstalling an app also removes its data for the current user.
+
+Disable debugging on the TV when finished. Do not forward the ADB port on your router.
+
+---
+
+## Русский
+
+TVPushr — файловый менеджер для Android TV и Google TV. С компьютера можно отправлять на телевизор фильмы, музыку и фотографии по Wi-Fi, скачивать файлы обратно и управлять установленными приложениями.
+
+Для работы нужны Windows 10 или 11 x64, .NET Framework 4.8 и телевизор с поддержкой сетевой отладки через ADB. Tizen и webOS не поддерживаются.
+
+### Возможности
+
+- Просмотр общего хранилища, быстрый переход к стандартным папкам и проверка свободного места.
+- Создание папок, переименование, копирование, перемещение и удаление файлов на телевизоре.
+- Очередь загрузок, отображение скорости и оставшегося времени, отмена и повтор неудачных передач. Перед заменой файла TVPushr сверяет контрольные суммы SHA-256. На ТВ нужна команда `sha256sum`.
+- Установка отдельных APK, запуск, остановка и удаление сторонних приложений для текущего пользователя.
+- Светлая и тёмная темы. При первом запуске интерфейс на английском. Чтобы переключиться на русский, нажмите **RU** до подключения.
+
+### Первое подключение
+
+1. [Скачайте ZIP-архив для Windows](https://github.com/valerahood/TVPushr/releases/latest) и распакуйте его в папку с правом записи.
+2. Запустите `Setup-ADB.cmd`, чтобы скачать Platform-Tools с сайта Google. Если ADB уже установлен, выберите `adb.exe` через кнопку **Путь к ADB** в TVPushr.
+3. Подключите компьютер и телевизор к одной доверенной сети. На ТВ откройте **Настройки → Система → Об устройстве** и семь раз нажмите на пункт **Сборка Android TV**, чтобы включить режим разработчика. Названия пунктов зависят от модели.
+4. В параметрах разработчика включите сетевую отладку. На некоторых телевизорах за доступ по сети отвечает переключатель отладки по USB.
+5. Если телевизор требует код сопряжения, откройте PowerShell в папке `platform-tools`. Выполните `.\adb.exe pair IP:ПОРТ_СОПРЯЖЕНИЯ`, подставив адрес и порт с экрана ТВ, затем введите код.
+6. Запустите `TVPushr.exe`. Нажмите **Найти ТВ** или введите IP-адрес телевизора. Порт по умолчанию — 5555. Для беспроводной отладки укажите отдельный порт подключения с экрана ТВ в формате `IP:ПОРТ`. Нажмите **Подключить** и подтвердите запрос на телевизоре.
+
+### Работа с файлами
+
+Дважды щёлкните по папке, чтобы открыть её, или по файлу, чтобы скачать его на компьютер. Для отправки нескольких файлов откройте нужную папку на ТВ и перетащите их в список. При совпадении имён TVPushr запросит подтверждение замены. На телевизоре должно хватать места для полной временной копии.
+
+В разделе **Передачи** видны ход загрузки и ошибки. Кнопка **Отменить** останавливает текущую передачу и оставшуюся очередь. Уже сохранённые файлы остаются на месте. При повторе файл передаётся с начала.
+
+Щёлкните по объекту правой кнопкой мыши или нажмите **Ещё**, чтобы открыть меню операций с файлами и установки APK. Устанавливайте APK только из доверенных источников. Удаление файлов необратимо. При удалении приложения стираются и его данные для текущего пользователя.
+
+После работы отключите отладку на телевизоре. Не открывайте порт ADB на роутере.
